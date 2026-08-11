@@ -20,7 +20,7 @@ Apollo Firmware is not compatible: it deliberately targets only the Waveshare ES
 bun run pet:simulator
 ```
 
-Open <http://127.0.0.1:4173>. The circular face renders at the display's exact logical resolution of 240×240.
+Open <http://127.0.0.1:4173>. The circular face renders at the display's exact logical resolution of 240×240. When the flashed display is connected, **Enviar esta escena a la pantalla** sends the currently resolved scene over USB.
 
 Run the state-engine tests:
 
@@ -43,6 +43,8 @@ Example scene:
 
 No service, account, speech provider, or cloud storage is required.
 
-## Safety boundary
+## Device prototype
 
-This prototype does not build, flash, reset, or open the serial device. Device work starts only after the desktop state model is accepted and the board revision has been verified.
+The first hardware build lives under `pet/firmware/`. It renders the same eight states, runs an autonomous demo, and accepts the simulator's scene payload over USB CDC. Build and restore details are documented in `pet/firmware/README.md`.
+
+The original full-flash backup is intentionally stored outside this repository because it may contain Wi-Fi credentials and other private device data.

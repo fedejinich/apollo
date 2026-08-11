@@ -13,7 +13,8 @@
     "test": "bun test",
     "test:coverage": "bun test --coverage",
     "test:pet": "bun test ./pet/state-engine.test.js",
-    "pet:simulator": "bun pet/simulator/server.ts"
+    "pet:simulator": "bun pet/simulator/server.ts",
+    "pet:firmware:build": "pet/firmware/build.sh"
   },
   "dependencies": {
     "@cloudflare/sandbox": "^0.12.4",

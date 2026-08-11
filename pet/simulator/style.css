@@ -460,6 +460,36 @@ dd {
     monospace;
   overflow-wrap: anywhere;
 }
+.send-device {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 0;
+  background: var(--mood);
+  color: #061311;
+  font-weight: 760;
+  cursor: pointer;
+}
+.send-device:hover {
+  filter: brightness(1.08);
+}
+.send-device:disabled {
+  cursor: wait;
+  filter: saturate(0.45);
+}
+.device-status {
+  min-height: 36px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.device-status[data-state='success'] {
+  color: #9ce9a0;
+}
+.device-status[data-state='error'] {
+  color: #ff9b98;
+}
 footer {
   display: flex;
   justify-content: space-between;

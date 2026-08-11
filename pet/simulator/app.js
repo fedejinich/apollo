@@ -10,6 +10,7 @@ const defaultValues = {
   meetingInMinutes: '60',
   hostConnected: true,
 };
+let currentScene;
 
 function readSignals() {
   const data = new FormData(form);
@@ -40,6 +41,7 @@ function render() {
   updateOutput('meetingInMinutes', ' min');
 
   const scene = resolvePetScene(readSignals());
+  currentScene = scene;
   screen.dataset.mood = scene.mood;
   screen.style.setProperty('--mood', scene.color);
   screen.style.setProperty('--cadence', `${scene.cadenceMs}ms`);
@@ -83,6 +85,36 @@ document.querySelector('#copyButton').addEventListener('click', async (event) =>
   window.setTimeout(() => {
     button.textContent = 'Copiar';
   }, 1400);
+});
+
+document.querySelector('#sendButton').addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  const status = document.querySelector('#deviceStatus');
+  button.disabled = true;
+  button.textContent = 'Conectando…';
+  status.dataset.state = '';
+  status.textContent =
+    'La pantalla se reinicia al abrir USB; puede tardar unos segundos.';
+  try {
+    const response = await fetch('/api/device/scene', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: encodePetScene(currentScene),
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) {
+      throw new Error(result.error || 'La pantalla no respondió.');
+    }
+    status.dataset.state = 'success';
+    status.textContent = `Pantalla actualizada: ${currentScene.label}.`;
+  } catch (error) {
+    status.dataset.state = 'error';
+    status.textContent =
+      error instanceof Error ? error.message : 'No se pudo actualizar.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Enviar esta escena a la pantalla';
+  }
 });
 
 render();
