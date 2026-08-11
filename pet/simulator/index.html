@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Local Pet · 240×240 Simulator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="intro">
+        <p class="kicker">ESP32-2424S012C · simulador local</p>
+        <h1>Peripheral Creature</h1>
+        <p>
+          Inspeccioná el rostro a su resolución lógica real antes de tocar el hardware.
+        </p>
+      </header>
+
+      <section class="instrument" aria-label="Simulador de la mascota">
+        <div class="display-stage">
+          <div class="measurement measurement-x">240 px</div>
+          <div class="measurement measurement-y">240 px</div>
+          <div class="device-shell">
+            <div class="pet-screen" id="petScreen" role="img" aria-label="Mascota serena">
+              <div class="edge-ring"></div>
+              <div class="breath-ring"></div>
+              <div class="face">
+                <div class="brow brow-left"></div>
+                <div class="brow brow-right"></div>
+                <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+                <div class="mouth"></div>
+              </div>
+              <div class="arrival-ripple"></div>
+            </div>
+          </div>
+          <p class="hardware-note">Vista 1:1 · GC9A01 · área segura Ø204</p>
+        </div>
+
+        <form class="signal-console" id="signalForm">
+          <div class="console-heading">
+            <div>
+              <span>Entradas normalizadas</span>
+              <h2>Contexto local</h2>
+            </div>
+            <button type="button" class="reset" id="resetButton">Restablecer</button>
+          </div>
+          <div class="range-grid">
+            <label
+              >Notificaciones <output id="notificationsOutput">3</output
+              ><input name="notifications" type="range" min="0" max="30" value="3"
+            /></label>
+            <label
+              >Tareas <output id="tasksOutput">5</output
+              ><input name="tasks" type="range" min="0" max="35" value="5"
+            /></label>
+            <label
+              >Vencidas <output id="overdueOutput">0</output
+              ><input name="overdue" type="range" min="0" max="12" value="0"
+            /></label>
+            <label
+              >GitHub unread <output id="githubUnreadOutput">2</output
+              ><input name="githubUnread" type="range" min="0" max="25" value="2"
+            /></label>
+            <label
+              >Próxima reunión <output id="meetingInMinutesOutput">60 min</output
+              ><input
+                name="meetingInMinutes"
+                type="range"
+                min="0"
+                max="240"
+                value="60"
+                step="5"
+            /></label>
+          </div>
+          <div class="switch-grid">
+            <label
+              ><input name="justArrived" type="checkbox" /><span
+                >Acaba de llegar algo</span
+              ></label
+            >
+            <label><input name="focus" type="checkbox" /><span>Modo foco</span></label>
+            <label
+              ><input name="completedBurst" type="checkbox" /><span
+                >Se cerraron varias tareas</span
+              ></label
+            >
+            <label
+              ><input name="quiet" type="checkbox" /><span
+                >Horario silencioso</span
+              ></label
+            >
+            <label
+              ><input name="hostConnected" type="checkbox" checked /><span
+                >Mac conectado</span
+              ></label
+            >
+          </div>
+        </form>
+
+        <aside class="evidence" aria-live="polite">
+          <div class="mood-heading">
+            <span class="mood-swatch" id="moodSwatch"></span>
+            <div>
+              <p>Escena resuelta</p>
+              <h2 id="moodLabel">Serena</h2>
+            </div>
+          </div>
+          <p class="mood-description" id="moodDescription"></p>
+          <dl>
+            <div>
+              <dt>Presión</dt>
+              <dd id="pressureValue">0</dd>
+            </div>
+            <div>
+              <dt>Intensidad</dt>
+              <dd id="intensityValue">0</dd>
+            </div>
+            <div>
+              <dt>Cadencia</dt>
+              <dd id="cadenceValue">5200 ms</dd>
+            </div>
+          </dl>
+          <div class="reason">
+            <span>Por qué</span>
+            <p id="reasonText"></p>
+          </div>
+          <div class="payload">
+            <div>
+              <span>Payload USB propuesto</span
+              ><button type="button" id="copyButton">Copiar</button>
+            </div>
+            <code id="payloadText"></code>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <span>Sin red · sin backend · sin flasheo</span
+        ><span>Estado determinista v1</span>
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

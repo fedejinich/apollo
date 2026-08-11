@@ -11,7 +11,9 @@
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",
     "test": "bun test",
-    "test:coverage": "bun test --coverage"
+    "test:coverage": "bun test --coverage",
+    "test:pet": "bun test ./pet/state-engine.test.js",
+    "pet:simulator": "bun pet/simulator/server.ts"
   },
   "dependencies": {
     "@cloudflare/sandbox": "^0.12.4",
